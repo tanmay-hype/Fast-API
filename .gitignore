@@ -1,5 +1,46 @@
-.env
-venv
-__pycache__
+# 🔹 Python cache
+__pycache__/
 *.pyc
-uvicorn.log
+*.pyo
+*.pyd
+
+# 🔹 Virtual environment (VERY IMPORTANT)
+fastAPI-venv/
+venv/
+env/
+
+# 🔹 Environment variables (secrets)
+.env
+.env.*
+
+# 🔹 OS files
+.DS_Store
+Thumbs.db
+
+# 🔹 VS Code / IDE
+.vscode/
+.idea/
+
+# 🔹 Logs
+*.log
+
+# 🔹 SQLite / DB (if you add later)
+*.sqlite3
+*.db
+
+# 🔹 Coverage / testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# 🔹 Build / dist
+dist/
+build/
+*.egg-info/
+
+# 🔹 FastAPI specific (optional but good)
+*.pid
+*.sock
+
+# 🔹 Migrations (ONLY if using Alembic later)
+alembic/versions/*.py
