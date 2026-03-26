@@ -1,6 +1,6 @@
-from typing import Optional
+from typing import List, Optional
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Body, Query
 from pydantic import BaseModel
 
 router = APIRouter(
@@ -25,9 +25,21 @@ def create_blog(blog: BlogModel , id:int, version: int=1):
 def create_comment(blog: BlogModel , id:int,
                     comment_id: int=  Query (None, 
                     title='Id of the comment',
-                    description='The ID of the comment to create' ) ):
+                    description='The ID of the comment to create',
+                    alias = 'commentId',
+                    deprecated=True
+                    ),
+                    content: str = Body(...,
+                         min_length=10,
+                         max_length=50,
+                         pattern='^[a-z\\s]*$'
+                         ),
+                         v : Optional[List[str]] = Query(None)
+         ):
     return {
         'blog': id,
          'id': id,
-        'comment_id': comment_id
+        'comment_id': comment_id,
+        'content': content ,
+        'version': v
     }
